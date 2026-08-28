@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b164f">
+
+<title>Raksha Bandhan Quest ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(circle at top,#ff75b7 0%,transparent 32%),
+        linear-gradient(160deg,#170019,#5b164f,#21001f);
+    color:white;
+    overflow-x:hidden;
+}
+
+
+/* FLOATING HEARTS */
+
+.hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-50px;
+    font-size:24px;
+    animation:float 8s linear infinite;
+    opacity:0;
+}
+
+.hearts span:nth-child(1){left:5%;}
+.hearts span:nth-child(2){left:18%;animation-delay:2s;}
+.hearts span:nth-child(3){left:32%;animation-delay:4s;}
+.hearts span:nth-child(4){left:46%;animation-delay:1s;}
+.hearts span:nth-child(5){left:60%;animation-delay:3s;}
+.hearts span:nth-child(6){left:73%;animation-delay:5s;}
+.hearts span:nth-child(7){left:86%;animation-delay:2.5s;}
+.hearts span:nth-child(8){left:95%;animation-delay:4.5s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+    15%{
+        opacity:.8;
+    }
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+
+/* SCREEN */
+
+.screen{
+    width:100%;
+    min-height:100vh;
+    padding:20px 14px 35px;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+    z-index:1;
+}
+
+.screen.active{
+    display:flex;
+}
+
+
+/* CARD */
+
+.card{
+    width:100%;
+    max-width:460px;
+
+    padding:28px 18px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:28px;
+
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.45),
+        0 0 35px rgba(255,80,180,.25);
+
+    animation:appear .6s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(25px) scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+
+/* START */
+
+.rakhi-big{
+    font-size:65px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+.small-title{
+    margin-top:10px;
+    color:#ffd2e9;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+h1{
+    font-size:clamp(38px,11vw,58px);
+    line-height:1.05;
+    margin:12px 0;
+
+    text-shadow:
+        0 0 10px #ff55ad,
+        0 0 25px rgba(255,60,170,.6);
+}
+
+h2{
+    color:#ffd8ec;
+    font-size:22px;
+    line-height:1.3;
+    margin-bottom:20px;
+}
+
+.story{
+    color:#ffeaf5;
+    font-size:16px;
+    line-height:1.65;
+    margin-bottom:24px;
+}
+
+
+/* BUTTON */
+
+.main-btn{
+    width:100%;
+    max-width:330px;
+
+    min-height:56px;
+
+    padding:14px 20px;
+
+    border:none;
+    border-radius:50px;
+
+    background:linear-gradient(
+        135deg,
+        #ff3d9e,
+        #ff6b6b
+    );
+
+    color:white;
+
+    font-size:17px;
+    font-weight:bold;
+
+    box-shadow:0 8px 25px rgba(255,50,150,.45);
+
+    cursor:pointer;
+
+    transition:.15s;
+}
+
+.main-btn:active{
+    transform:scale(.94);
+}
+
+.made{
+    margin-top:20px;
+    color:#dbaac9;
+    font-size:12px;
+}
+
+
+/* LEVEL */
+
+.level{
+    display:inline-block;
+
+    padding:7px 15px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.10);
+
+    color:#ffc7e5;
+
+    font-size:12px;
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+    margin-bottom:15px;
+}
+
+.instruction{
+    color:#ffe4f1;
+    font-size:15px;
+    line-height:1.55;
+    margin-bottom:20px;
+}
+
+
+/* RAKHI */
+
+.rakhi-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:10px;
+
+    max-width:360px;
+
+    margin:20px auto;
+}
+
+.rakhi-btn{
+    aspect-ratio:1;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    background:rgba(255,255,255,.10);
+
+    font-size:40px;
+
+    cursor:pointer;
+
+    transition:.15s;
+}
+
+.rakhi-btn:active{
+    transform:scale(.85);
+}
+
+.message{
+    min-height:25px;
+
+    margin:12px 0;
+
+    color:#ffd0e8;
+
+    font-size:14px;
+    font-weight:bold;
+}
+
+.score{
+    margin-top:15px;
+    color:#ffd6e9;
+    font-size:16px;
+}
+
+.score span{
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+
+/* QUIZ */
+
+#answers{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.answer{
+    width:100%;
+    min-height:52px;
+
+    padding:12px 15px;
+
+    border:1px solid rgba(255,255,255,.22);
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+}
+
+.answer:active{
+    transform:scale(.96);
+}
+
+.question{
+    font-size:21px;
+    color:white;
+    line-height:1.4;
+    margin-bottom:18px;
+}
+
+
+/* HEART GAME */
+
+#heartGame{
+    position:relative;
+
+    width:100%;
+    height:260px;
+
+    margin:20px 0;
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    border:1px dashed rgba(255,255,255,.3);
+
+    background:rgba(0,0,0,.12);
+}
+
+.moving-heart{
+    position:absolute;
+
+    left:20%;
+    top:30%;
+
+    border:none;
+
+    background:none;
+
+    font-size:52px;
+
+    cursor:pointer;
+
+    animation:moveHeart 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes moveHeart{
+    0%{
+        left:15%;
+        top:20%;
+    }
+
+    25%{
+        left:70%;
+        top:20%;
+    }
+
+    50%{
+        left:55%;
+        top:70%;
+    }
+
+    75%{
+        left:15%;
+        top:65%;
+    }
+
+    100%{
+        left:75%;
+        top:45%;
+    }
+}
+
+.heart-count{
+    color:#ffd9ec;
+    font-size:16px;
+}
+
+.heart-count span{
+    font-size:22px;
+    font-weight:bold;
+}
+
+
+/* FINAL */
+
+.celebration{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.final h1{
+    font-size:43px;
+}
+
+.final-score{
+    margin:15px 0;
+    color:#ffd5e9;
+}
+
+.final-score span{
+    color:white;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.gift{
+    font-size:75px;
+    margin:15px 0;
+    animation:shake 1s infinite;
+}
+
+@keyframes shake{
+    0%,100%{transform:rotate(0);}
+    25%{transform:rotate(-8deg);}
+    75%{transform:rotate(8deg);}
+}
+
+.final-message{
+    background:rgba(255,255,255,.08);
+
+    padding:18px;
+
+    border-radius:18px;
+
+    color:#ffe9f4;
+
+    font-size:15px;
+
+    line-height:1.7;
+
+    margin:18px 0 22px;
+}
+
+.secret{
+    display:none;
+
+    margin-top:20px;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:rgba(255,80,170,.25);
+
+    color:white;
+
+    font-size:18px;
+
+    line-height:1.5;
+}
+
+.secret.show{
+    display:block;
+}
+
+
+/* MOBILE */
+
+@media(max-width:380px){
+
+    .screen{
+        padding:12px 9px 25px;
+    }
+
+    .card{
+        padding:24px 14px;
+        border-radius:23px;
+    }
+
+    .rakhi-big{
+        font-size:55px;
+    }
+
+    h1{
+        font-size:34px;
+    }
+
+    h2{
+        font-size:19px;
+    }
+
+    .story{
+        font-size:14px;
+    }
+
+    .rakhi-btn{
+        font-size:33px;
+    }
+
+    #heartGame{
+        height:230px;
+    }
+
+    .moving-heart{
+        font-size:45px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="hearts">
+
+<span>❤️</span>
+<span>💖</span>
+<span>💕</span>
+<span>💗</span>
+<span>❤️</span>
+<span>💝</span>
+<span>💖</span>
+<span>💕</span>
+
+</div>
+
+
+<!-- START -->
+
+<section id="startScreen" class="screen active">
+
+<div class="card">
+
+<div class="rakhi-big">🎀</div>
+
+<div class="small-title">
+A SPECIAL MISSION FOR
+</div>
+
+<h1>
+DIYA ❤️
+</h1>
+
+<h2>
+Raksha Bandhan Quest
+</h2>
+
+<div class="story">
+
+Hey Diya! 👋
+
+<br><br>
+
+Pushkar has prepared a special little
+game just for you.
+
+<br><br>
+
+Complete the missions and unlock your
+Raksha Bandhan surprise! 🎁
+
+</div>
+
+<button class="main-btn" onclick="startGame()">
+🎮 START GAME
+</button>
+
+<div class="made">
+Made with ❤️ by Pushkar
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LEVEL 1 -->
+
+<section id="level1" class="screen">
+
+<div class="card">
+
+<div class="level">
+LEVEL 1
+</div>
+
+<h1>
+🎀 Find the Rakhi
+</h1>
+
+<p class="instruction">
+
+One of these is the special Rakhi.
+
+<br>
+
+Can you find it, Diya? 👀
+
+</p>
+
+
+<div class="rakhi-grid">
+
+<button class="rakhi-btn" onclick="wrongRakhi()">
+🌸
+</button>
+
+<button class="rakhi-btn" onclick="wrongRakhi()">
+🎁
+</button>
+
+<button class="rakhi-btn" onclick="correctRakhi()">
+🎀
+</button>
+
+<button class="rakhi-btn" onclick="wrongRakhi()">
+🌺
+</button>
+
+<button class="rakhi-btn" onclick="wrongRakhi()">
+🍫
+</button>
+
+<button class="rakhi-btn" onclick="wrongRakhi()">
+💎
+</button>
+
+</div>
+
+<p id="rakhiMessage" class="message"></p>
+
+<div class="score">
+❤️ Score:
+<span id="score">0</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LEVEL 2 -->
+
+<section id="level2" class="screen">
+
+<div class="card">
+
+<div class="level">
+LEVEL 2
+</div>
+
+<h1>
+🧠 Sister Quiz
+</h1>
+
+<p class="instruction">
+Let's see how well you know your brother! 😎
+</p>
+
+<div class="question" id="question">
+Question
+</div>
+
+<div id="answers"></div>
+
+<p id="quizMessage" class="message"></p>
+
+<div class="score">
+❤️ Score:
+<span id="score2">0</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LEVEL 3 -->
+
+<section id="level3" class="screen">
+
+<div class="card">
+
+<div class="level">
+LEVEL 3
+</div>
+
+<h1>
+💖 Heart Hunt
+</h1>
+
+<p class="instruction">
+Catch 5 hearts to unlock the final surprise!
+</p>
+
+<div id="heartGame">
+
+<button class="moving-heart"
+onclick="collectHeart()">
+❤️
+</button>
+
+</div>
+
+<p class="heart-count">
+
+Hearts collected:
+
+<span id="heartCount">0</span>
+
+/ 5
+
+</p>
+
+<p id="heartMessage" class="message"></p>
+
+</div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section id="finalScreen" class="screen">
+
+<div class="card final">
+
+<div class="celebration">
+🎉 🎊 🎉
+</div>
+
+<h1>
+YOU WON! 🏆
+</h1>
+
+<h2>
+Diya ❤️
+</h2>
+
+<div class="final-score">
+
+⭐ Final Score:
+
+<span id="finalScore">0</span>
+
+</div>
+
+<div class="gift">
+🎁
+</div>
+
+<h2>
+Your Raksha Bandhan Surprise
+</h2>
+
+<div class="final-message">
+
+Dear Diya ❤️
+
+<br><br>
+
+No matter how much we fight,
+argue or annoy each other...
+
+<br><br>
+
+You will always be my sister,
+and I'll always be your brother. 🥹❤️
+
+<br><br>
+
+Happy Raksha Bandhan! 🎀
+
+<br><br>
+
+Lots of love,
+
+<br>
+
+<strong>
+Pushkar ❤️
+</strong>
+
+</div>
+
+<button class="main-btn"
+onclick="showSecret()">
+
+🎁 OPEN SECRET
+
+</button>
+
+<div id="secretMessage" class="secret">
+
+🥳 SURPRISE! 🥳
+
+<br><br>
+
+You are officially the
+
+<br>
+
+<strong>
+BEST SISTER EVER! 👑❤️
+</strong>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+let score = 0;
+
+let heartsCollected = 0;
+
+let currentQuestion = 0;
+
+
+/* SCREEN */
+
+function showScreen(id){
+
+    document.querySelectorAll(".screen").forEach(function(screen){
+
+        screen.classList.remove("active");
+
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo(0,0);
+}
+
+
+/* START */
+
+function startGame(){
+
+    score = 0;
+
+    heartsCollected = 0;
+
+    currentQuestion = 0;
+
+    document.getElementById("score").textContent = "0";
+
+    document.getElementById("score2").textContent = "0";
+
+    document.getElementById("heartCount").textContent = "0";
+
+    showScreen("level1");
+}
+
+
+/* LEVEL 1 */
+
+function wrongRakhi(){
+
+    document.getElementById("rakhiMessage").textContent =
+    "😂 Nope! Try another one, Diya!";
+}
+
+
+function correctRakhi(){
+
+    score += 10;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("rakhiMessage").textContent =
+    "🎉 You found the special Rakhi!";
+
+    setTimeout(function(){
+
+        currentQuestion = 0;
+
+        showScreen("level2");
+
+        loadQuestion();
+
+    },1000);
+}
+
+
+/* QUESTIONS */
+
+const questions = [
+
+{
+    question:"😂 Who annoys Diya the most?",
+
+    answers:[
+        "Pushkar 😈",
+        "The neighbour",
+        "The dog 😂",
+        "Nobody"
+    ],
+
+    correct:0
+},
+
+{
+    question:"🍫 Who deserves the last chocolate?",
+
+    answers:[
+        "Diya ❤️",
+        "Pushkar 😎",
+        "Both",
+        "The chocolate 😂"
+    ],
+
+    correct:0
+},
+
+{
+    question:"😈 Who starts most of the fights?",
+
+    answers:[
+        "Pushkar",
+        "Diya",
+        "Both 😂",
+        "Nobody"
+    ],
+
+    correct:2
+},
+
+{
+    question:"🎮 Who is the bigger gamer?",
+
+    answers:[
+        "Pushkar 😎🎮",
+        "Diya",
+        "Both",
+        "Neither"
+    ],
+
+    correct:0
+},
+
+{
+    question:"🏆 Who is the coolest brother?",
+
+    answers:[
+        "Pushkar obviously 😂",
+        "Someone else",
+        "Nobody",
+        "Diya 😎"
+    ],
+
+    correct:0
+},
+
+{
+    question:"❤️ Who loves the other more?",
+
+    answers:[
+        "Pushkar ❤️",
+        "Diya ❤️",
+        "Both! ❤️",
+        "Secret 🤫"
+    ],
+
+    correct:2
+}
+
+];
+
+
+/* LOAD QUESTION */
+
+function loadQuestion(){
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("question").textContent =
+    q.question;
+
+    const answers =
+    document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+    q.answers.forEach(function(answer,index){
+
+        const button =
+        document.createElement("button");
+
+        button.className = "answer";
+
+        button.textContent = answer;
+
+        button.onclick = function(){
+
+            answerQuestion(index);
+
+        };
+
+        answers.appendChild(button);
+
+    });
+
+    document.getElementById("quizMessage").textContent = "";
+}
+
+
+/* ANSWER */
+
+function answerQuestion(index){
+
+    const q = questions[currentQuestion];
+
+    const message =
+    document.getElementById("quizMessage");
+
+    document.querySelectorAll(".answer").forEach(function(button){
+
+        button.disabled = true;
+
+    });
+
+
+    if(index === q.correct){
+
+        score += 10;
+
+        message.textContent =
+        "✅ Correct! Diya knows Pushkar! ❤️";
+
+    }else{
+
+        message.textContent =
+        "😂 Wrong! Nice try!";
+
+    }
+
+
+    document.getElementById("score2").textContent =
+    score;
+
+
+    currentQuestion++;
+
+
+    setTimeout(function(){
+
+        if(currentQuestion < questions.length){
+
+            loadQuestion();
+
+        }else{
+
+            finishQuiz();
+
+        }
+
+    },900);
+}
+
+
+/* LEVEL 3 */
+
+function finishQuiz(){
+
+    heartsCollected = 0;
+
+    document.getElementById("heartCount").textContent = "0";
+
+    document.getElementById("heartMessage").textContent =
+    "Catch 5 hearts! ❤️";
+
+    document.querySelector(".moving-heart").style.display =
+    "block";
+
+    showScreen("level3");
+}
+
+
+/* COLLECT HEART */
+
+function collectHeart(){
+
+    if(heartsCollected >= 5){
+
+        return;
+
+    }
+
+    heartsCollected++;
+
+    score += 5;
+
+    document.getElementById("heartCount").textContent =
+    heartsCollected;
+
+
+    if(heartsCollected < 5){
+
+        document.getElementById("heartMessage").textContent =
+        "❤️ Got it! " +
+        (5-heartsCollected) +
+        " more!";
+
+    }else{
+
+        document.getElementById("heartMessage").textContent =
+        "🎉 You caught all 5 hearts!";
+
+        document.querySelector(".moving-heart").style.display =
+        "none";
+
+        setTimeout(function(){
+
+            finishGame();
+
+        },1000);
+    }
+}
+
+
+/* FINISH */
+
+function finishGame(){
+
+    document.getElementById("finalScore").textContent =
+    score;
+
+    showScreen("finalScreen");
+
+    confetti();
+}
+
+
+/* SECRET */
+
+function showSecret(){
+
+    document.getElementById("secretMessage")
+    .classList.add("show");
+
+    confetti();
+}
+
+
+/* CONFETTI */
+
+function confetti(){
+
+    const symbols = [
+        "❤️",
+        "💖",
+        "💕",
+        "🎉",
+        "🎊",
+        "✨",
+        "🌸",
+        "🎀",
+        "🥳"
+    ];
+
+
+    for(let i=0;i<35;i++){
+
+        const item =
+        document.createElement("div");
+
+        item.textContent =
+        symbols[
+            Math.floor(
+                Math.random()*symbols.length
+            )
+        ];
+
+        item.style.position = "fixed";
+
+        item.style.left =
+        Math.random()*100 + "vw";
+
+        item.style.top = "-30px";
+
+        item.style.fontSize =
+        (15+Math.random()*20)+"px";
+
+        item.style.zIndex = "9999";
+
+        item.style.pointerEvents = "none";
+
+        document.body.appendChild(item);
+
+
+        const animation =
+        item.animate(
+
+            [
+                {
+                    transform:
+                    "translateY(0) rotate(0deg)",
+
+                    opacity:1
+                },
+
+                {
+                    transform:
+                    "translateY(110vh) rotate(720deg)",
+
+                    opacity:0
+                }
+
+            ],
+
+            {
+                duration:
+                2000 + Math.random()*2000,
+
+                easing:
+                "ease-out"
+            }
+
+        );
+
+
+        animation.onfinish = function(){
+
+            item.remove();
+
+        };
+
+    }
+}
+
+</script>
+
+</body>
+</html>
